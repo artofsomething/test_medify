@@ -44,16 +44,23 @@
                     var harga_jual = item.harga_beli + item.harga_beli * item.laba / 100;
                     harga_jual = Math.round(harga_jual)
                     var kode = item.kode;
-
-                    var html = `<a href="{{url('master-items/view/')}}/` + kode + `" class="btn btn-primary">View</a>`
-
+                    console.log(item.foto);
+                    var html = `<a href="{{url('master-items/view/')}}/` + kode + `" class="btn btn-warning">View</a>`
+                    let image = "No Photo";
+                    if(item.foto){
+                        image = `<img src="{{ asset('storage') }}/${item.foto}" width="35px" height="35px" alt="${item.kode}">`;
+                    }
+                    array_temp.push(image);
                     $.each(item, function(obj_name, obj_value) {
-                        if (obj_name == 'laba') return false;
+                        if (obj_name == 'laba' || obj_name=='kategori') return false;
                         array_temp.push(obj_value)
                     })
+                    
                     array_temp.push(harga_jual)
                     array_temp.push(item.supplier)
                     array_temp.push(html)
+                    
+                    
 
 
                     dataTableObj.row.add(array_temp).draw(true);
